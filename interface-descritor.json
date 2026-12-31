@@ -1,0 +1,29 @@
+{
+  "nome": "dengue-que-volta-vivo",
+  "tipo_interface": "BI & Dashboards",
+  "secoes": [
+    "painel-lateral",
+    "filtros",
+    "abas-bi",
+    "tabela",
+    "metodologia"
+  ],
+  "header_nav": "lateral-fixa",
+  "cards": {
+    "geometria": "kpi-bi",
+    "raio": "8px",
+    "sombra": "suave",
+    "colunas": 4
+  },
+  "tipografia": {
+    "display": "'Liberation Sans', Arial, sans-serif",
+    "corpo": "Liberation Sans",
+    "escala": "1.2"
+  },
+  "espacamento": {
+    "ritmo": "16px",
+    "container": "980px"
+  },
+  "grafico": "serie-mensal",
+  "rolagem": "abas-internas"
+}

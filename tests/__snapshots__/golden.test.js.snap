@@ -1,0 +1,21 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`golden do exemplo > titulo, veredito e contadores estaveis 1`] = `
+[
+  "Casos projetados",
+  "Intervalo publicado",
+  "Pico mensal",
+  "Semana de pico",
+  "Ordem de grandeza local",
+  "Taxa nacional implicita",
+]
+`;
+
+exports[`golden do exemplo > titulo, veredito e contadores estaveis 2`] = `
+[
+  "atencao",
+  "grave",
+  "ok",
+  "atencao",
+]
+`;

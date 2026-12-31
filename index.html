@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dengue Que Volta Vivo - Dashboard da temporada de dengue 2026-2027, sem ler só o número central</title>
+<meta name="description" content="Dashboard completo da temporada de dengue 2026-2027: cenários de 569 mil a 1,6 milhão de casos, série mensal, pico de abril, ranking, tabela exportável, metodologia e plano de preparo municipal.">
+<meta name="theme-color" content="#f7f3ec">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<script src="./frame-buster.js"></script>
+<script src="./observabilidade-ui.js"></script>
+<link rel="preload" href="./src/fonts/liberation-sans-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./src/fonts/liberation-sans-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./src/styles.css">
+<link rel="stylesheet" href="./elevacao-a11y.css">
+<meta property="og:title" content="Dengue Que Volta Vivo">
+<meta property="og:description" content="Dashboard completo da temporada de dengue 2026-2027: cenários de 569 mil a 1,6 milhão de casos, série mensal, pico de abril, ranking, tabela exportável, metodologia e plano de preparo municipal.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Dengue Que Volta Vivo", "url": "https://manoelvictord.github.io/dengue-que-volta-vivo/", "description": "Dashboard completo da temporada de dengue 2026-2027: cenários de 569 mil a 1,6 milhão de casos, série mensal, pico de abril, ranking, tabela exportável, metodologia e plano de preparo municipal.", "inLanguage": "pt-BR", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "BRL"}}</script>
+</head>
+<body class="layout-bi-lateral">
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-grade">
+    <div class="marca" role="img" aria-label="Dengue Que Volta Vivo: Dashboard da temporada de dengue 2026-2027, sem ler só o número central">
+      <p class="marca-nome" aria-hidden="true">Dengue Que Volta Vivo</p>
+      <p class="marca-tipo" aria-hidden="true">BI & Dashboards · lote de 31/12/2026</p>
+    </div>
+    <div class="topo-texto">
+      <p class="kicker">InfoDengue e Fiocruz · 866 mil casos, intervalo de 569 mil a 1,6 milhão</p>
+      <h1>Dashboard da temporada de dengue 2026-2027, sem ler só o número central</h1>
+      <p class="sub">A projeção é de <strong>866 mil casos</strong> na temporada 2026-2027, com intervalo de <strong>569 mil a 1,6 milhão</strong> e pico em <strong>abril de 2027</strong>, sem incluir El Niño nem vacina. Gestor que lê só o número central planeja para o cenário confortável. Aqui o intervalo manda.</p>
+      <nav class="nav" aria-label="Navegação principal">
+        <a href="#conferir">Conferir agora</a>
+        <a href="#salvos">Salvos neste aparelho</a>
+        <a href="#fontes">Fontes e datas</a>
+      </nav>
+    </div>
+  </div>
+</header>
+<main id="conteudo" class="coluna">
+  <section id="conferir" class="painel" aria-labelledby="titulo-conferir">
+    <h2 id="titulo-conferir">Conferir com os seus dados</h2>
+    <p class="ajuda">Tudo roda neste aparelho. Nada é enviado, nenhuma conta é pedida e nenhuma senha, CPF ou cartão entra aqui.</p>
+    <form id="form-conferencia" novalidate>
+        <div class="campo"><label for="campo-cenario">Cenário da projeção</label><select id="campo-cenario" name="cenario"><option value="baixo">Baixo, 569 mil casos</option><option value="central">Central, 866 mil casos</option><option value="alto">Alto, 1,6 milhão de casos</option></select></div>
+        <div class="campo"><label for="campo-regiao">Região de preparo</label><select id="campo-regiao" name="regiao"><option value="norte">Norte</option><option value="nordeste">Nordeste</option><option value="centro-oeste">Centro-Oeste</option><option value="sudeste">Sudeste</option><option value="sul">Sul</option></select></div>
+        <div class="campo"><label for="campo-populacao">População do município</label><input id="campo-populacao" name="populacao" type="number" step="any" inputmode="decimal"></div>
+        <div class="campo"><label for="campo-equipes">Equipes de campo disponíveis</label><input id="campo-equipes" name="equipes" type="number" step="any" inputmode="decimal"></div>
+      <div class="acoes-form">
+        <button type="submit" class="botao-principal">Conferir</button>
+        <button type="button" id="botao-exemplo" class="botao-secundario">Ver exemplo</button>
+      </div>
+    </form>
+    <div id="resultado" aria-live="polite"></div>
+  </section>
+  <section id="salvos" class="painel" aria-labelledby="titulo-salvos">
+    <h2 id="titulo-salvos">Salvos neste aparelho</h2>
+    <p id="erro-salvos" class="erro" role="alert" hidden></p>
+    <div id="lista-salvos"></div>
+    <div class="acoes-form">
+      <button type="button" id="exportar" class="botao-secundario">Exportar salvos em JSON</button>
+      <label class="botao-secundario rotulo-importar" for="importar">Importar salvos</label>
+      <input id="importar" type="file" accept="application/json" class="oculto">
+    </div>
+  </section>
+  <section id="fontes" class="painel" aria-labelledby="titulo-fontes">
+    <h2 id="titulo-fontes">Fontes, datas e limites</h2>
+    <ul class="fontes">
+        <li><strong>projecao</strong>: Desafio InfoDengue-Mosqlimate, Fiocruz e FGV, apresentado em 06/11/2026: cerca de 866 mil casos prováveis na temporada 2026-2027, intervalo de incerteza de 80% entre 569 mil e 1,6 milhão, pico em abril de 2027 com cerca de 40 mil casos na semana de pico e faixa semanal de 25 mil a 90 mil (fonte de 06/11/2026).</li>
+        <li><strong>elnino</strong>: Fiocruz e InfoDengue (novembro de 2026): a projeção principal não incorpora o possível efeito do super El Niño, que tende a favorecer a transmissão no Sul e no Sudeste e deve ser tratado como gatilho de contingência (fonte de 06/11/2026).</li>
+        <li><strong>nota15</strong>: Ministério da Saúde, Nota Informativa 15/2026 (dezembro de 2026): 544.358 casos prováveis de 04/01 a 12/12/2026, queda de 66,4% contra o mesmo período de 2025, com reforço de vigilância para 2027 (fonte de 17/12/2026).</li>
+        <li><strong>metodologia</strong>: Metodologia deste painel (31/12/2026): total, intervalo e pico vêm da fonte; a distribuição mês a mês é curva sazonal normalizada ao total, declarada como modelo de preparo, e a ordem de grandeza municipal é participação proporcional sobre população de referência declarada (fonte de 31/12/2026).</li>
+    </ul>
+    <p>Dados conferidos em 31/12/2026 e válidos até 31/03/2027. Depois dessa data o teste de frescor do repositório falha de propósito até as fontes serem reconferidas. Ferramenta educativa e local, sem vínculo com órgão público, banco, loja ou plataforma citada.</p>
+  </section>
+</main>
+<footer class="rodape">
+  <p>Dengue Que Volta Vivo · código aberto em <a href="https://github.com/ManoelVictorD/dengue-que-volta-vivo">github.com/ManoelVictorD/dengue-que-volta-vivo</a> · grátis, offline e sem cadastro.</p>
+</footer>
+<p id="toast" class="toast" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
