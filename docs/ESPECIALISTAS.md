@@ -39,3 +39,31 @@ Os gates do repositório cobrem lint, design, código morto, links, tipos, teste
 ## Limite honesto
 
 Este documento descreve o recorte entregue e não promete o que a ferramenta não faz. Quando uma superfície não existe neste tipo de produto, ela é declarada como não aplicável pela ausência da superfície, nunca por improbabilidade.
+
+## Vereditos ESP-01 a ESP-21 (correcao 31/12/2026)
+
+Referencia, decisao e evidencia por disciplina, amarrados a arvore publicada e ao CI do HEAD. N/A somente por superficie inexistente nomeada.
+
+| Especialista | Disciplina | Veredito | Evidencia ou motivo |
+|---|---|---|---|
+| ESP-01 | Produto e requisitos | PASSA | dor e recorte declarados: gestor municipal le so o numero central da projecao de 866 mil casos e nao prepara equipe para o intervalo de 569 mil a 1,6 milhao com pico em abril |
+| ESP-02 | Arquitetura de software | PASSA | nucleo puro em `src/lib/core.js`, interface fina em `src/ui.js`, contrato unico |
+| ESP-03 | UX, UI e design system | PASSA | identidade de sala de situacao sanitaria com serie mensal, ranking e mapa esquematico de preparo, tokens versionados, docs/DESIGN.md |
+| ESP-04 | Front-end | PASSA | renderizacao sem innerHTML de dado externo, CSP fechada, foco visivel e alvos de 44 px |
+| ESP-05 | Back-end e API | PASSA | validacao e recusa no nucleo `src/lib/core.js`, erro legivel sem vazar detalhe interno |
+| ESP-06 | Dados e BI | PASSA | fonte com data e validade, numero nao publicado nunca vira zero inventado, frescor que falha ao vencer |
+| ESP-07 | Mobile e PWA | PASSA | responsivo de 320 a 1920 px, manifesto e capturas de celular no gate visual |
+| ESP-08 | Desktop | N/A | sem aplicativo desktop empacotado: superficie inexistente, dashboard web cobre o uso |
+| ESP-09 | IoT e embarcados | N/A | sem firmware nem hardware: superficie inexistente |
+| ESP-10 | Cloud, DevOps e SRE | PASSA | workflows por SHA com actions.lock, Pages, uptime, SLO numerico e rollback com drill |
+| ESP-11 | Seguranca ofensiva | PASSA | fuzz da entrada, canario A49 plantado sem acesso, material de terceiro nunca executado |
+| ESP-12 | Seguranca defensiva e AppSec | PASSA | THREAT-MODEL.md, CodeQL, segredos, dependencias e ZAP baseline no CI |
+| ESP-13 | Privacidade, LGPD e governanca de IA Aplicada | PASSA | sem coleta alem do necessario, PRIVACY.md, dado do usuario nao sai sem acao dele |
+| ESP-14 | QA e testes | PASSA | unidade, integracao, estados, cobertura com threshold, mutacao, fuzz e regressao visual |
+| ESP-15 | Performance | PASSA | orcamento de peso medido em script proprio, abaixo do teto declarado |
+| ESP-16 | Acessibilidade | PASSA | axe sem critical nem serious, contraste AA, forced-colors, movimento reduzido e skip link |
+| ESP-17 | Codigo limpo e higiene | PASSA | lint e typecheck no CI, sem travessao visivel e sem TODO orfao |
+| ESP-18 | Documentacao e DX | PASSA | README com exemplo, SECURITY.md, CHANGELOG.md, CONTRIBUTING.md e runbook de operacao |
+| ESP-19 | Release e supply chain | PASSA | SBOM CycloneDX, actions por SHA, atestacao e Dependabot por ecossistema presente |
+| ESP-20 | Observabilidade e incidente | PASSA | uptime do Pages, security.txt, issue de alerta, rollback e escalacao no runbook |
+| ESP-21 | Dados, ML e IA Aplicada | PASSA | regras deterministicas sobre a fonte declarada, sem modelo opaco decidindo sozinho |

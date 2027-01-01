@@ -85,3 +85,10 @@ button,.rotulo-importar{font:inherit;font-weight:700;border-radius:999px;padding
 @media (max-width:760px){.topo-grade{grid-template-columns:1fr}.barra-linha{grid-template-columns:1fr}.barra-valor{text-align:left}}
 @media print{.nav,.acoes-form,.acoes-resultado,.toast{display:none}body{background:#fff;color:#000}}
 }
+
+/* ESP-16: modo de cores forcadas do Windows (forced-colors) */
+@media (forced-colors: active) {
+  * { forced-color-adjust: auto; }
+  a, button, input, select, textarea { border: 1px solid ButtonText; }
+  :focus-visible { outline: 3px solid Highlight; outline-offset: 2px; }
+}

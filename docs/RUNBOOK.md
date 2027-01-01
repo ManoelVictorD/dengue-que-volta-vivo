@@ -1,25 +1,33 @@
-# Operação do dia a dia do Dengue Que Volta Vivo
+# Operacao do dashboard da temporada de dengue
 
-Produto do tipo BI & Dashboards, lote de 31/12/2026, row 4007 do Painel de Publicações, aprovado por Manoel em 31/12/2026 na retomada integral dos lotes nomeados.
+## Como a pagina sobe
+Publicacao pelo workflow de Pages a partir da main, depois de `npm test` e
+`npm run build` verdes. O dashboard e estatico: cenarios, serie mensal,
+ranking e tabela exportavel nascem dos dados versionados em `src/lib/`, sem
+servidor proprio. Subir versao nova com projecao trocada exige fonte e data
+novas declaradas na aba de metodologia, nunca numero solto.
 
-## Dor e recorte
+## Saude do servico
+Uptime horario confere titulo e security.txt. Saude de dado e outra coisa: o
+gate de frescor falha quando a validade de 31/03/2027 vence ou quando a
+fonte da projecao muda sem reconferencia. Dashboard no ar com dado vencido e
+incidente, nao sucesso.
 
-Projeção de 866 mil casos de dengue na temporada 2026-2027, com intervalo de 569 mil a 1,6 milhão e pico em abril/2027, sem incluir El Niño nem vacina (InfoDengue/Fiocruz e Nota Informativa 15/2026 do Ministério da Saúde, dezembro/2026), e gestor lê só o número central.
+## Diagnostico quando o numero estranha
+Confira primeiro qual cenario esta selecionado: o intervalo vai de 569 mil a
+1,6 milhao de casos e o valor central de 866 mil nao e promessa. Depois
+confira regiao, populacao e equipes do formulario, que mudam o plano de
+preparo sem mudar a projecao nacional. Erro de leitura do gestor se corrige
+na interface, nao escondendo o intervalo.
 
-Dashboard completo da temporada de dengue 2026-2027: cenários de 569 mil a 1,6 milhão de casos, série mensal, pico de abril, ranking, tabela exportável, metodologia e plano de preparo municipal.
+## Rollback da projecao
+Se uma fonte for retratada, reverta o commit de dados e republice a versao
+anterior da pagina; o rollback precisa manter a nota metodologica antiga
+visivel ate a nova fonte ser conferida. Nunca apague a serie anterior sem
+registrar o motivo no CHANGELOG.
 
-## Fatos deste documento
-
-- Campos de entrada: cenario, regiao, populacao, equipes.
-- Fontes com data: projecao (2026-11-06); elnino (2026-11-06); nota15 (2026-12-17); metodologia (2026-12-31).
-- Dados conferidos em 31/12/2026, válidos até 31/03/2027, com mecanismo que falha ao vencer.
-- Número que a fonte não pública entra como não publicado ou como premissa declarada, nunca como zero inventado.
-- Tudo roda localmente, sem conta, sem telemetria e sem pedir senha, CPF ou cartão.
-
-## Verificação
-
-Os gates do repositório cobrem lint, design, código morto, links, tipos, testes com coverage, fuzz, build, console silencioso, axe, regressão visual, performance, segredos, SAST e dependências. O resultado de cada rodada fica no CI do HEAD publicado e no log do lote.
-
-## Limite honesto
-
-Este documento descreve o recorte entregue e não promete o que a ferramenta não faz. Quando uma superfície não existe neste tipo de produto, ela é declarada como não aplicável pela ausência da superfície, nunca por improbabilidade.
+## Escalacao
+Responsavel: Manoel Victor Duarte, contato pelo GitHub e SECURITY.md.
+Divergencia com InfoDengue/Fiocruz ou com a Nota Informativa 15/2026 escala
+antes de qualquer republicacao, porque gestor municipal decide equipe com
+esse painel.
